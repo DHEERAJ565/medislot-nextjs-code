@@ -1,6 +1,6 @@
 'use client';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import { useRouter, usePathname } from 'next/navigation';
 
 import React from 'react';
 
@@ -21,6 +21,7 @@ import {
 const Sidebar = () => {
   const { user, logout } = useAuth();
   const router = useRouter();
+  const pathname = usePathname();
   if (!user) return null;
 
   const role = user.role;
