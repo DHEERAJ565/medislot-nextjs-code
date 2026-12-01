@@ -39,7 +39,7 @@ import { useSearchParams, useRouter } from 'next/navigation';
 // const Doctors = () => {
 //   // Query parameter extraction via React Router DOM
 //   const searchParams = useSearchParams();
-  const router = useRouter();
+//   const router = useRouter();
 //   const initialSearch = searchParams.get('search') || '';
 //   const initialSpecialization = searchParams.get('specialization') || 'All';
 

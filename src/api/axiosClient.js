@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 const api = axios.create({
-  baseURL: process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api',
+  baseURL: process.env.NEXT_PUBLIC_API_URL || '/api',
   headers: {
     'Content-Type': 'application/json',
   },
@@ -10,9 +10,11 @@ const api = axios.create({
 // Request Interceptor: Attach JWT Token
 api.interceptors.request.use(
   (config) => {
-    const token = localStorage.getItem('medislot_token');
-    if (token) {
-      config.headers.Authorization = `Bearer ${token}`;
+    if (typeof window !== 'undefined') {
+      const token = localStorage.getItem('medislot_token');
+      if (token) {
+        config.headers.Authorization = `Bearer ${token}`;
+      }
     }
     return config;
   },
@@ -23,9 +25,8 @@ api.interceptors.request.use(
 api.interceptors.response.use(
   (response) => response,
   (error) => {
-    // If token expired, clear and trigger custom event
-    if (error.response && error.response.status === 401) {
-      const isLoginRequest = error.config.url.includes('/auth/login');
+    if (error.response && error.response.status === 401 && typeof window !== 'undefined') {
+      const isLoginRequest = error.config?.url?.includes('/auth/login');
       if (!isLoginRequest) {
         localStorage.removeItem('medislot_token');
         localStorage.removeItem('medislot_user');
